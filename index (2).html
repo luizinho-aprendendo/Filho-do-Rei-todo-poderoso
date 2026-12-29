@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Você é um amigo de verdade?</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <main>
+
+    <p id="verses">João 15:13</p>
+
+    <!-- 1. Senha -->
+    <section id="login" class="screen active">
+      <h1>Área secreta 🔒</h1>
+      <h2>A senha é a mesma do seu telefone</h2>
+      <input id="password" type="password" inputmode="numeric" autocomplete="off" aria-label="Senha" placeholder="••••••">
+      <button class="primary" id="enter">Entrar</button>
+    </section>
+
+    <!-- 2. Convite -->
+    <section id="intro" class="screen">
+      <div>
+        <h1>Você quer fazer um quiz para saber se você é um amigo de verdade?</h1>
+        <div class="row">
+          <button class="primary" id="yes">Sim</button>
+          <button id="no">Não</button>
+        </div>
+      </div>
+      <img class="photo" src="foto.jpg" alt="Foto da nossa amizade">
+    </section>
+
+    <!-- Resposta "Não" -->
+    <section id="bye" class="screen">
+      <h1>Tudo bem... fica para a próxima. 👋</h1>
+    </section>
+
+    <!-- 3. Quiz -->
+    <section id="quiz" class="screen">
+      <p id="progress"></p>
+      <h2 id="question"></h2>
+      <div id="options"></div>
+    </section>
+
+    <!-- 4. Vitória -->
+    <section id="win" class="screen">
+      <h1>Acertou tudo! 🎉</h1>
+      <div class="orbit">
+        <div class="video" id="video"></div>
+        <span class="verse">João 15:13</span>
+      </div>
+      <p class="final-text">Uma amizade como a sua não é feita de um dia pro outro, você é vida, felicidade ou qualquer outra emoção positiva que eu possa sentir! A sua companhia sempre ilumina meu coração ou minha alma. Você soa para mim como um irmão de sangue é para o outro, que através de você eu seja iluminado pela magia do todo poderoso! Amém. Costumamos colocar amém no final de tudo, mas eu prefiro terminar com um Eu te amo, Enzo.</p>
+    </section>
+
+  </main>
+
+  <!-- Tela de erro -->
+  <div id="fail" role="alert">
+    <p>Você tem certeza que é o Enzo Faria Lourenço? Você é medíocre.</p>
+  </div>
+
+  <script>
+    /* ===== Configurações ===== */
+    const PASSWORD = "040410";
+    const VIDEO_URL = "https://www.tiktok.com/player/v1/7724577296190868742?rel=0";
+    const FAIL_TIME = 4000;
+
+    /* ===== Perguntas (c = posição da correta, começando em 0) ===== */
+    const questions = [
+      {
+        q: "Em 2015 quando nos conhecemos, qual foi a primeira coisa que você disse para mim?",
+        o: ["Não disse nada.", "Quem é você? Você gosta de futebol?", "Então você é o Luizinho?"],
+        c: 2
+      },
+      {
+        q: "Quando foi a primeira vez que nos vimos fora do colégio?",
+        o: ["2016 na corrida de fraldinha.", "2017 passeio do colégio pra turma da mônica.", "2018 carreta furacão+festa do pijama no colégio."],
+        c: 1
+      },
+      {
+        q: "Qual foi o primeiro apelido que te dei ao salvar seu contato no WhatsApp?",
+        o: ["Enzo Daran.", "Enzo Down.", "Enzo Lixo."],
+        c: 0
+      },
+      {
+        q: "Qual foi a primeira briga que tivemos?",
+        o: ["2016 quando você zombou do meu brinquedo na sexta feira dia do brinquedo.", "2017 quando você sofreu aquele acidente e bateu a testa na quadra e eu dei risada de você.", "2018 quando não nos davamos bem nas aulas de educação fisica."],
+        c: 0
+      },
+      {
+        q: "Qual foi o primeiro jogo online que jogamos juntos?",
+        o: ["Stumble Guys.", "Rocket League.", "Um jogo qualquer do Friv."],
+        c: 2
+      },
+      {
+        q: "Qual foi o meme característico da nossa amizade?",
+        o: ["Daran? que Daran?", "Geladeira cheia de Wi-fi.", "Que pena do Neymar."],
+        c: 1
+      },
+      {
+        q: "Quantos pontos juntos nós dois fizemos no jogo Populus x Anglo 2024?",
+        o: ["20 pontos.", "17 pontos.", "15 pontos."],
+        c: 2
+      },
+      {
+        q: "Em 2017, Você havia feito uma pergunta para mim. \"Qual a sua religião?\" Qual foi a minha resposta?",
+        o: ["Eu sou Evangélico.", "Eu sou católico.", "Eu não tenho uma religião."],
+        c: 0
+      },
+      {
+        q: "O que comiamos no Dom Bosco? (Desta vez só terá duas alternativas)",
+        o: ["segunda até quinta arroz e feijão e na sexta macarrão.", "segunda até quarta arroz feijão, quinta e sexta macarrão com almondega."],
+        c: 0
+      },
+      {
+        q: "Qual foi a primeira mentira que eu te contei?",
+        o: ["Eu carreguei o Luquinhas no interclasse.", "Eu vejo po#########.", "Meu pai é o Pelé."],
+        c: 2
+      }
+    ];
+
+    /* ===== Estado ===== */
+    const $ = id => document.getElementById(id);
+    let current = 0;
+    let locked = false;
+
+    /* ===== Funções ===== */
+    function show(id) {
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.toggle("active", screen.id === id);
+      });
+      window.scrollTo(0, 0);
+    }
+
+    function checkPassword() {
+      if ($("password").value.trim() === PASSWORD) {
+        show("intro");
+        return;
+      }
+      alert("Senha errada! Tente de novo.");
+      $("password").value = "";
+      $("password").focus();
+    }
+
+    function startQuiz() {
+      current = 0;
+      renderQuestion();
+      show("quiz");
+    }
+
+    function renderQuestion() {
+      const item = questions[current];
+      $("progress").textContent = `Pergunta ${current + 1} de ${questions.length}`;
+      $("question").textContent = item.q;
+
+      const buttons = item.o.map((text, i) => {
+        const button = document.createElement("button");
+        button.textContent = `${"abc"[i]}) ${text}`;
+        button.addEventListener("click", () => answer(i));
+        return button;
+      });
+      $("options").replaceChildren(...buttons);
+    }
+
+    function answer(i) {
+      if (locked) return;
+      if (i !== questions[current].c) return fail();
+
+      current++;
+      if (current < questions.length) {
+        renderQuestion();
+      } else {
+        win();
+      }
+    }
+
+    function fail() {
+      locked = true;
+      $("fail").classList.add("active");
+
+      setTimeout(() => {
+        current = 0;
+        locked = false;
+        $("password").value = "";
+        $("fail").classList.remove("active");
+        show("login");
+      }, FAIL_TIME);
+    }
+
+    function win() {
+      const frame = document.createElement("iframe");
+      frame.src = VIDEO_URL;
+      frame.title = "Vídeo do TikTok";
+      frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+      frame.allowFullscreen = true;
+      $("video").replaceChildren(frame);
+      show("win");
+    }
+
+    /* ===== Eventos ===== */
+    $("enter").addEventListener("click", checkPassword);
+    $("password").addEventListener("keydown", event => {
+      if (event.key === "Enter") checkPassword();
+    });
+    $("yes").addEventListener("click", startQuiz);
+    $("no").addEventListener("click", () => show("bye"));
+  
+    /* ===== Ciclo de versículos ===== */
+    const verses = ["João 15:13", "Provérbios 17:17", "Eclesiastes 4:9–10"];
+    let verseIndex = 0;
+    setInterval(() => {
+      verseIndex = (verseIndex + 1) % verses.length;
+      $("verses").textContent = verses[verseIndex];
+    }, 3000);
+  </script>
+
+</body>
+
+</html>

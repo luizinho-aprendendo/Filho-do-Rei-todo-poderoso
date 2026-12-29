@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Nunito:wght@500;700;800&display=swap');
+
+/* ========== 1. Variáveis ========== */
+:root {
+  --paper: #fbfdff;
+  --line: #cfe0f5;
+  --ink: #17336b;
+  --pen: #2456d6;
+  --red: #e0364f;
+  --marker: #ffe45c;
+  --shadow: #112a63;
+  --font-title: 'Gochi Hand', cursive;
+  --font-text: Nunito, system-ui, sans-serif;
+}
+
+/* ========== 2. Base ========== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: var(--font-text);
+  color: var(--ink);
+  background: var(--pen);
+}
+
+/* ========== 3. Folha de caderno ========== */
+main {
+  width: 100%;
+  max-width: 520px;
+  padding: 32px 22px 32px 48px;
+  border-radius: 6px 18px 18px 6px;
+  background:
+    linear-gradient(90deg, transparent 30px, var(--red) 30px, var(--red) 32px, transparent 32px),
+    repeating-linear-gradient(var(--paper) 0 31px, var(--line) 31px 32px);
+  box-shadow: 8px 10px 0 var(--shadow);
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ========== 4. Textos ========== */
+h1,
+h2 {
+  margin-bottom: 22px;
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2.1rem;
+}
+
+h2 {
+  font-size: 1.7rem;
+}
+
+/* ========== 5. Campos e botões ========== */
+input,
+button {
+  width: 100%;
+  padding: 14px 16px;
+  font: 700 1rem var(--font-text);
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+input {
+  margin-bottom: 14px;
+  text-align: center;
+  letter-spacing: 4px;
+}
+
+button {
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+button.primary,
+button:hover {
+  background: var(--marker);
+}
+
+button:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 3px;
+}
+
+.row {
+  display: flex;
+  gap: 14px;
+}
+
+/* ========== 6. Quiz ========== */
+#progress {
+  margin-bottom: 8px;
+  font-weight: 800;
+  color: var(--pen);
+}
+
+#options {
+  display: grid;
+  gap: 14px;
+}
+
+#options button {
+  text-align: left;
+}
+
+/* ========== 7. Vitória ========== */
+.video {
+  width: 100%;
+  max-width: 325px;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto 12px;
+  overflow: hidden;
+  background: #000;
+  border-radius: 12px;
+}
+
+.video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.fallback {
+  display: block;
+  margin-bottom: 22px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--pen);
+}
+
+.final-text {
+  font-family: var(--font-title);
+  font-size: 1.6rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+/* ========== 8. Tela de erro ========== */
+#fail {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+  color: #fff;
+  background: var(--red);
+}
+
+#fail.active {
+  display: flex;
+}
+
+#fail p {
+  max-width: 800px;
+  font-family: var(--font-title);
+  font-size: clamp(2.4rem, 10vw, 4.8rem);
+  line-height: 1.15;
+  animation: shake 0.5s 2;
+}
+
+/* ========== 9. Animações ========== */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-12px) rotate(-2deg); }
+  75% { transform: translateX(12px) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #fail p {
+    animation: none;
+  }
+}
+
+/* ========== 10. Menu preto, foto e texto girando ========== */
+html { font-size: 112.5%; }
+main { max-width: 760px; padding: 36px 24px; color: #fff; background: #000; border-radius: 18px; }
+#progress { color: var(--marker); }
+#intro.active { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+.photo { width: 100%; border-radius: 14px; }
+@media (max-width: 600px) {
+  #intro.active { grid-template-columns: 1fr; }
+  .photo { order: -1; }
+}
+.orbit { position: relative; max-width: 390px; margin: 0 auto 22px; padding: 36px; }
+.orbit .video { margin: 0 auto; }
+.verse { position: absolute; font-weight: 800; white-space: nowrap; color: var(--marker); pointer-events: none; animation: around 10s linear infinite; }
+@keyframes around {
+  0%   { left: 60px; top: 18px; transform: translate(-50%, -50%) rotate(0deg); }
+  17%  { left: calc(100% - 60px); top: 18px; transform: translate(-50%, -50%) rotate(0deg); }
+  22%  { left: calc(100% - 18px); top: 60px; transform: translate(-50%, -50%) rotate(90deg); }
+  45%  { left: calc(100% - 18px); top: calc(100% - 60px); transform: translate(-50%, -50%) rotate(90deg); }
+  50%  { left: calc(100% - 60px); top: calc(100% - 18px); transform: translate(-50%, -50%) rotate(180deg); }
+  67%  { left: 60px; top: calc(100% - 18px); transform: translate(-50%, -50%) rotate(180deg); }
+  72%  { left: 18px; top: calc(100% - 60px); transform: translate(-50%, -50%) rotate(270deg); }
+  95%  { left: 18px; top: 60px; transform: translate(-50%, -50%) rotate(270deg); }
+  100% { left: 60px; top: 18px; transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ========== 11. Ciclo de versículos ========== */
+#verses { margin-bottom: 20px; text-align: center; font: 1.6rem var(--font-title); color: var(--marker); }
